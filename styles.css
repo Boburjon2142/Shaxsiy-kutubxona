@@ -1,0 +1,357 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap");
+
+:root {
+  color-scheme: light;
+  --bg: #f5f1e8;
+  --bg-2: #ffe6cf;
+  --ink: #1e1e1e;
+  --muted: #5f5f5f;
+  --accent: #ff8a5b;
+  --accent-2: #5f7cff;
+  --card: #fffdf8;
+  --shadow: 0 20px 60px rgba(25, 24, 22, 0.12);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  background: radial-gradient(circle at top, #fff6e8 0%, var(--bg) 45%, #f0e7dc 100%);
+  color: var(--ink);
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 32px;
+  align-items: center;
+  padding: 36px;
+  background: linear-gradient(135deg, rgba(255, 199, 95, 0.35), rgba(95, 124, 255, 0.2));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -80% 20% auto auto;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(255, 138, 91, 0.4), transparent 70%);
+  opacity: 0.8;
+  z-index: 0;
+}
+
+.hero-text,
+.hero-art {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-family: "Fraunces", serif;
+  font-size: clamp(2.4rem, 3.2vw, 3.6rem);
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 520px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.primary {
+  background: var(--ink);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(30, 30, 30, 0.2);
+}
+
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(30, 30, 30, 0.08);
+}
+
+.stat-pill span {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.stat-pill small {
+  color: var(--muted);
+}
+
+.hero-art svg {
+  width: 100%;
+  max-width: 300px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  margin: 36px 0 28px;
+}
+
+.panel {
+  background: var(--card);
+  padding: 28px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  margin: 0 0 8px;
+  font-family: "Fraunces", serif;
+}
+
+.helper {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.stat-grid span {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.stat-grid small {
+  color: var(--muted);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(30, 30, 30, 0.1);
+  font-family: inherit;
+}
+
+input:focus {
+  outline: 2px solid rgba(95, 124, 255, 0.4);
+  border-color: rgba(95, 124, 255, 0.4);
+}
+
+.status {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  color: var(--accent-2);
+  min-height: 20px;
+}
+
+.collection {
+  margin-top: 20px;
+}
+
+.collection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.collection-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.collection-actions input[type="search"] {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(30, 30, 30, 0.15);
+  min-width: 220px;
+}
+
+.ghost {
+  border: 1px solid rgba(30, 30, 30, 0.15);
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: grid;
+}
+
+.cover {
+  height: 180px;
+  background: linear-gradient(135deg, rgba(255, 138, 91, 0.35), rgba(95, 124, 255, 0.4));
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  font-family: "Fraunces", serif;
+  color: var(--ink);
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 16px 18px 20px;
+}
+
+.card-title {
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.card-meta {
+  color: var(--muted);
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.tag {
+  background: rgba(255, 138, 91, 0.2);
+  color: #7a2f12;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.delete {
+  background: none;
+  border: none;
+  color: #b13b23;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 32px 18px 48px;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+
+  .collection-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .collection-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .collection-actions input[type="search"] {
+    width: 100%;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero,
+.panel,
+.card {
+  animation: rise 0.6s ease both;
+}
