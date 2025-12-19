@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == "edit" %}Kitobni tahrirlash{% else %}Kitob qo'shish{% endif %} - Mening kutubxonam{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+  <div class="card soft-card border-0">
+    <div class="card-body p-4 p-lg-5">
+      <div class="d-flex justify-content-between align-items-start mb-4">
+        <div>
+          <p class="text-uppercase text-muted letter-space mb-1">Kutubxona</p>
+          <h1 class="h3 fw-semibold mb-0">
+            {% if mode == "edit" %}Kitobni tahrirlash{% else %}Yangi kitob qo'shish{% endif %}
+          </h1>
+        </div>
+        <a class="btn btn-light" href="{% url 'book_list' %}">Bekor qilish</a>
+      </div>
+      <form method="post" enctype="multipart/form-data" class="row g-3 g-lg-4">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-warning">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="col-lg-6">
+          <label class="form-label">Sarlavha</label>
+          {{ form.title }}
+          {% if form.title.errors %}
+            <div class="text-danger small">{{ form.title.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="col-lg-6">
+          <label class="form-label">Muallif</label>
+          {{ form.author }}
+          {% if form.author.errors %}
+            <div class="text-danger small">{{ form.author.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="col-lg-6">
+          <label class="form-label">Holat</label>
+          {{ form.status }}
+        </div>
+        <div class="col-lg-6">
+          <label class="form-label">Baholash (1-5)</label>
+          {{ form.rating }}
+        </div>
+        <div class="col-12">
+          <div class="cover-upload-card">
+            <div class="d-flex flex-column flex-lg-row gap-4 align-items-lg-center">
+              <div class="cover-preview">
+                {% if book and book.cover %}
+                  <img id="coverPreview" src="{{ book.cover.url }}" alt="{{ book.title }}">
+                {% else %}
+                  <img id="coverPreview" src="" alt="Muqova ko'rinishi" class="d-none">
+                  <div class="cover-placeholder soft">
+                    <i class="bi bi-image"></i>
+                  </div>
+                {% endif %}
+              </div>
+              <div class="flex-grow-1">
+                <label class="form-label">Muqova rasmi</label>
+                <input
+                  type="file"
+                  name="cover"
+                  id="id_cover"
+                  class="form-control"
+                  accept="image/*"
+                  capture="environment"
+                >
+                {% if form.cover.errors %}
+                  <div class="text-danger small">{{ form.cover.errors }}</div>
+                {% endif %}
+                <div class="camera-actions mt-3">
+                  <button type="button" class="btn btn-outline-primary" id="startCamera">
+                    <i class="bi bi-camera-video me-2"></i>
+                    Kameradan foydalanish
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary d-none" id="capturePhoto">
+                    <i class="bi bi-camera me-2"></i>
+                    Suratga olish
+                  </button>
+                  <button type="button" class="btn btn-light d-none" id="stopCamera">
+                    To'xtatish
+                  </button>
+                </div>
+                <p class="text-muted small mt-2 mb-0" id="cameraHelp">
+                  Muqova suratini olish uchun kameraga ruxsat bering.
+                </p>
+                <p class="text-muted small mt-2 mb-0 d-none" id="cameraFallback">
+                  Kamera ruxsati berilmadi. Baribir rasm yuklashingiz mumkin.
+                </p>
+              </div>
+            </div>
+            <div class="camera-stage mt-4 d-none" id="cameraStage">
+              <video id="cameraFeed" autoplay playsinline></video>
+              <canvas id="cameraCanvas" class="d-none"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 d-flex justify-content-end gap-2 mt-3">
+          <a class="btn btn-light" href="{% url 'book_list' %}">Bekor qilish</a>
+          <button class="btn btn-primary" type="submit">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

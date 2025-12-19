@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Ro'yxatdan o'tish - Mening kutubxonam{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+  <div class="card soft-card border-0">
+    <div class="card-body p-4 p-lg-5">
+      <div class="mb-4">
+        <p class="text-uppercase text-muted letter-space mb-1">Ro'yxat</p>
+        <h1 class="h4 fw-semibold mb-0">Kabinet yaratish</h1>
+      </div>
+      <form method="post" class="row g-3">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-warning">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="col-12">
+          <label class="form-label">Foydalanuvchi nomi</label>
+          {{ form.username }}
+          {% if form.username.errors %}
+            <div class="text-danger small">{{ form.username.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="col-12">
+          <label class="form-label">Email</label>
+          {{ form.email }}
+          {% if form.email.errors %}
+            <div class="text-danger small">{{ form.email.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="col-12">
+          <label class="form-label">Parol</label>
+          {{ form.password1 }}
+          {% if form.password1.errors %}
+            <div class="text-danger small">{{ form.password1.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="col-12">
+          <label class="form-label">Parolni tasdiqlash</label>
+          {{ form.password2 }}
+          {% if form.password2.errors %}
+            <div class="text-danger small">{{ form.password2.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="col-12 d-flex align-items-center justify-content-between">
+          <button class="btn btn-primary" type="submit">Yaratish</button>
+          <a class="link-muted" href="{% url 'login' %}">Kirish</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+<header class="topbar">
+  <div class="page-shell d-flex align-items-center justify-content-between">
+    <a class="text-decoration-none brand" href="{% url 'dashboard' %}">
+      Mening kutubxonam
+    </a>
+    <div class="d-none d-lg-flex align-items-center gap-2 top-actions">
+      {% if user.is_authenticated %}
+      <a href="{% url 'dashboard' %}" class="icon-btn" title="Bosh sahifa">
+        <i class="bi bi-house"></i>
+      </a>
+      <a href="{% url 'book_list' %}" class="icon-btn" title="Kitoblar">
+        <i class="bi bi-journal-text"></i>
+      </a>
+      <a href="{% url 'cabinet' %}" class="icon-btn" title="Kabinet">
+        <i class="bi bi-person"></i>
+      </a>
+      <a href="{% url 'book_add' %}" class="icon-btn icon-accent" title="Kitob qo'shish">
+        <i class="bi bi-plus-lg"></i>
+      </a>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="icon-btn" title="Chiqish">
+          <i class="bi bi-box-arrow-right"></i>
+        </button>
+      </form>
+      {% else %}
+      <a href="{% url 'login' %}" class="icon-btn" title="Kirish">
+        <i class="bi bi-box-arrow-in-right"></i>
+      </a>
+      <a href="{% url 'signup' %}" class="icon-btn icon-accent" title="Ro'yxatdan o'tish">
+        <i class="bi bi-person-plus"></i>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</header>

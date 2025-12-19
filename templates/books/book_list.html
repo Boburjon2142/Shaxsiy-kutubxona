@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Kitoblar - Mening kutubxonam{% endblock %}
+
+{% block content %}
+<section class="mb-4">
+  <h1 class="h3 fw-semibold mb-3">Kitoblar to'plami</h1>
+  <form class="d-flex flex-column flex-lg-row gap-3 align-items-lg-center" method="get">
+    <div class="flex-grow-1">
+      <div class="search-pill">
+        <i class="bi bi-search"></i>
+        <input
+          type="search"
+          name="q"
+          class="form-control border-0"
+          placeholder="Sarlavha yoki muallif bo'yicha qidiring..."
+          value="{{ query }}"
+        >
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <select class="form-select filter-select" name="status">
+        <option value="">Barcha holatlar</option>
+        <option value="unread" {% if active_status == "unread" %}selected{% endif %}>O'qilmagan</option>
+        <option value="reading" {% if active_status == "reading" %}selected{% endif %}>O'qilmoqda</option>
+        <option value="done" {% if active_status == "done" %}selected{% endif %}>O'qilgan</option>
+      </select>
+      <button class="btn btn-primary" type="submit">Saralash</button>
+    </div>
+  </form>
+</section>
+
+{% if books %}
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+    {% for book in books %}
+      {% include "partials/book_card.html" %}
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">
+    <i class="bi bi-search"></i>
+    <p class="mb-1">Hech qanday kitob topilmadi.</p>
+    <small class="text-muted">Qidiruv yoki filtrni o'zgartirib ko'ring.</small>
+  </div>
+{% endif %}
+{% endblock %}

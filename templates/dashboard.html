@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Mening kutubxonam{% endblock %}
+
+{% block content %}
+<section class="mb-4 mb-lg-5">
+  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3">
+    <div>
+      <p class="text-uppercase text-muted letter-space mb-1">Shaxsiy kutubxona</p>
+      <h1 class="display-5 fw-semibold mb-0">Mening kutubxonam</h1>
+    </div>
+    <a class="btn btn-outline-primary" href="{% url 'book_add' %}">
+      <i class="bi bi-cloud-plus me-2"></i>
+      Yangi kitob qo'shish
+    </a>
+  </div>
+</section>
+
+<section class="row g-3 g-lg-4 mb-4 mb-lg-5">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card stat-total">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <p class="text-muted small mb-1">Jami kitoblar</p>
+          <h3 class="mb-0">{{ totals.total|default:0 }}</h3>
+        </div>
+        <i class="bi bi-collection fs-3"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card stat-done">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <p class="text-muted small mb-1">O'qilgan</p>
+          <h3 class="mb-0">{{ totals.read|default:0 }}</h3>
+        </div>
+        <i class="bi bi-check2-circle fs-3"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card stat-reading">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <p class="text-muted small mb-1">O'qilmoqda</p>
+          <h3 class="mb-0">{{ totals.reading|default:0 }}</h3>
+        </div>
+        <i class="bi bi-book-half fs-3"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card stat-unread">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <p class="text-muted small mb-1">O'qilmagan</p>
+          <h3 class="mb-0">{{ totals.unread|default:0 }}</h3>
+        </div>
+        <i class="bi bi-book fs-3"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="row g-4">
+  <div class="col-lg-8">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 mb-0">Yaqinda qo'shilgan kitoblar</h2>
+      <a class="link-muted" href="{% url 'book_list' %}">Barchasini ko'rish</a>
+    </div>
+    {% if recent_books %}
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+        {% for book in recent_books %}
+          {% include "partials/book_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <i class="bi bi-journal-text"></i>
+        <p class="mb-0">Hali kitob yo'q. Birinchi kitobni qo'shing.</p>
+      </div>
+    {% endif %}
+  </div>
+  <div class="col-lg-4">
+    <div class="card soft-card border-0 h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 mb-0">Holat bo'yicha kitoblar</h2>
+          <span class="text-muted small">Shu oy</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="statusChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script id="chart-data" type="application/json">{{ chart_data|safe }}</script>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}

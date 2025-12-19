@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Kabinet - Mening kutubxonam{% endblock %}
+
+{% block content %}
+<section class="detail-shell">
+  <div class="card soft-card border-0">
+    <div class="card-body p-4 p-lg-5">
+      <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4">
+        <div>
+          <p class="text-uppercase text-muted letter-space mb-1">Kabinet</p>
+          <h1 class="h4 fw-semibold mb-1">{{ request.user.username }}</h1>
+          <p class="text-muted mb-0">{{ request.user.email }}</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-primary" href="{% url 'book_add' %}">Kitob qo'shish</a>
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="btn btn-light" type="submit">Chiqish</button>
+          </form>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-lg-3">
+          <div class="stat-card stat-total">
+            <p class="text-muted small mb-1">Jami kitoblar</p>
+            <h3 class="mb-0">{{ totals.total|default:0 }}</h3>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card stat-done">
+            <p class="text-muted small mb-1">O'qilgan</p>
+            <h3 class="mb-0">{{ totals.read|default:0 }}</h3>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card stat-reading">
+            <p class="text-muted small mb-1">O'qilmoqda</p>
+            <h3 class="mb-0">{{ totals.reading|default:0 }}</h3>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card stat-unread">
+            <p class="text-muted small mb-1">O'qilmagan</p>
+            <h3 class="mb-0">{{ totals.unread|default:0 }}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Kirish - Mening kutubxonam{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+  <div class="card soft-card border-0">
+    <div class="card-body p-4 p-lg-5">
+      <div class="mb-4">
+        <p class="text-uppercase text-muted letter-space mb-1">Kirish</p>
+        <h1 class="h4 fw-semibold mb-0">Kabinetga kirish</h1>
+      </div>
+      <form method="post" class="row g-3">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-warning">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="col-12">
+          <label class="form-label">Foydalanuvchi nomi</label>
+          {{ form.username }}
+        </div>
+        <div class="col-12">
+          <label class="form-label">Parol</label>
+          {{ form.password }}
+        </div>
+        {% if next %}
+          <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+        <div class="col-12 d-flex align-items-center justify-content-between">
+          <button class="btn btn-primary" type="submit">Kirish</button>
+          <a class="link-muted" href="{% url 'signup' %}">Ro'yxatdan o'tish</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
